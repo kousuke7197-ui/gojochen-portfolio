@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈江浩</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+    <style id="theme-vars">
+/*
+ * Apple-inspired design tokens for gojochen-portfolio
+ * Theme mode: light-dark
+ * Style: Restrained, elegant, content-first
+ */
+
+:root {
+  /* solo-design consumption aliases */
+  --gjc-background: var(--background, #ffffff);
+  --gjc-foreground: var(--foreground, #1d1d1f);
+  --gjc-card: var(--card, var(--background));
+  --gjc-card-foreground: var(--card-foreground, var(--foreground));
+  --gjc-popover: var(--popover, var(--card));
+  --gjc-popover-foreground: var(--popover-foreground, var(--card-foreground, var(--foreground)));
+  --gjc-primary: var(--primary, #007aff);
+  --gjc-primary-foreground: var(--primary-foreground, #ffffff);
+  --gjc-secondary: var(--secondary, var(--muted, var(--card)));
+  --gjc-secondary-foreground: var(--secondary-foreground, var(--foreground));
+  --gjc-muted: var(--muted, var(--card));
+  --gjc-muted-foreground: var(--muted-foreground, var(--foreground));
+  --gjc-accent: var(--accent, var(--secondary, var(--muted, var(--card))));
+  --gjc-accent-foreground: var(--accent-foreground, var(--foreground));
+  --gjc-destructive: var(--destructive, #ff3b30);
+  --gjc-destructive-foreground: var(--destructive-foreground, #ffffff);
+  --gjc-border: var(--border, currentColor);
+  --gjc-input: var(--input, var(--border));
+  --gjc-ring: var(--ring, var(--primary));
+
+  /* Primitive palette */
+  --brand-50: #e8f2ff;
+  --brand-100: #cfe5ff;
+  --brand-200: #9fcbff;
+  --brand-300: #66abff;
+  --brand-400: #2e8dff;
+  --brand-500: #007aff;
+  --brand-600: #0064d6;
+  --brand-700: #004fad;
+  --brand-800: #003b82;
+  --brand-900: #00275a;
+
+  --background-50: #ffffff;
+  --background-100: #f7f7fa;
+  --background-200: #f2f2f7;
+  --background-300: #e5e5ea;
+  --background-400: #d1d1d6;
+  --background-500: #aeaeb2;
+  --background-600: #8e8e93;
+  --background-700: #3a3a3c;
+  --background-800: #1c1c1e;
+  --background-900: #000000;
+
+  --text-50: #f5f5f7;
+  --text-100: #e3e3e8;
+  --text-200: #c7c7cc;
+  --text-300: #aeaeb2;
+  --text-400: #8e8e93;
+  --text-500: #6e6e73;
+  --text-600: #48484a;
+  --text-700: #3c3c43;
+  --text-800: #1d1d1f;
+  --text-900: #000000;
+
+  --icon-50: #f5f5f7;
+  --icon-100: #e5e5ea;
+  --icon-200: #d1d1d6;
+  --icon-300: #c7c7cc;
+  --icon-400: #aeaeb2;
+  --icon-500: #8e8e93;
+  --icon-600: #6e6e73;
+  --icon-700: #48484a;
+  --icon-800: #2c2c2e;
+  --icon-900: #1d1d1f;
+
+  --state-success: #34c759;
+  --state-success-dark: #30d158;
+  --state-success-surface: #e9f9ee;
+  --state-success-foreground: #ffffff;
+
+  --state-error: #ff3b30;
+  --state-error-dark: #ff453a;
+  --state-error-surface: #ffecea;
+  --state-error-foreground: #ffffff;
+
+  /* Semantic roles - light */
+  --background: var(--background-50);
+  --foreground: var(--text-800);
+  --card: var(--background-50);
+  --card-foreground: var(--text-800);
+  --popover: var(--background-50);
+  --popover-foreground: var(--text-900);
+
+  --primary: var(--brand-500);
+  --primary-foreground: var(--background-50);
+  --secondary: var(--background-200);
+  --secondary-foreground: var(--text-800);
+  --muted: var(--background-200);
+  --muted-foreground: var(--text-500);
+  --accent: var(--background-100);
+  --accent-foreground: var(--text-800);
+  --destructive: var(--state-error);
+  --destructive-foreground: var(--state-error-foreground);
+  --success: var(--state-success);
+  --success-foreground: var(--state-success-foreground);
+  --border: var(--background-300);
+  --input: var(--background-400);
+  --ring: var(--brand-500);
+
+  --icon: var(--icon-900);
+  --icon-muted: var(--icon-500);
+
+  /* Typography */
+  --font-sans: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Radius */
+  --radius: 1.2rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* solo-design consumption aliases for radius */
+  --gjc-radius-sm: var(--radius-sm);
+  --gjc-radius-md: var(--radius-md);
+  --gjc-radius-lg: var(--radius-lg);
+
+  /* Shadows */
+  --shadow-2xs: 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.05);
+  --shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 8px 24px -8px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 16px 40px -10px rgba(0, 0, 0, 0.10), 0 8px 16px -8px rgba(0, 0, 0, 0.06);
+  --shadow-2xl: 0 24px 64px -12px rgba(0, 0, 0, 0.12);
+
+  /* Spacing */
+  --spacing: 0.24rem;
+}
+
+/* Dark mode */
+.dark {
+  --background: var(--background-900);
+  --foreground: var(--text-50);
+  --card: var(--background-800);
+  --card-foreground: var(--text-50);
+  --popover: var(--background-700);
+  --popover-foreground: var(--text-50);
+
+  --primary: var(--brand-400);
+  --primary-foreground: var(--background-900);
+  --secondary: var(--background-800);
+  --secondary-foreground: var(--text-50);
+  --muted: var(--background-800);
+  --muted-foreground: var(--text-400);
+  --accent: var(--background-700);
+  --accent-foreground: var(--text-50);
+  --destructive: var(--state-error-dark);
+  --destructive-foreground: var(--state-error-foreground);
+  --success: var(--state-success-dark);
+  --success-foreground: var(--state-success-foreground);
+  --border: var(--background-700);
+  --input: var(--background-700);
+  --ring: var(--brand-400);
+
+  --icon: var(--icon-50);
+  --icon-muted: var(--icon-500);
+
+  --shadow-2xs: 0 1px 2px -1px rgba(0, 0, 0, 0.30);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.36), 0 1px 3px -1px rgba(0, 0, 0, 0.36);
+  --shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.40), 0 1px 2px -1px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.44), 0 2px 4px -2px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 8px 24px -8px rgba(0, 0, 0, 0.50), 0 4px 8px -4px rgba(0, 0, 0, 0.40);
+  --shadow-xl: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 8px 16px -8px rgba(0, 0, 0, 0.44);
+  --shadow-2xl: 0 24px 64px -12px rgba(0, 0, 0, 0.60);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--gjc-background);
+  color: var(--gjc-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--gjc-background);
+    --color-foreground: var(--gjc-foreground);
+    --color-card: var(--gjc-card);
+    --color-card-foreground: var(--gjc-card-foreground);
+    --color-popover: var(--gjc-popover);
+    --color-popover-foreground: var(--gjc-popover-foreground);
+    --color-primary: var(--gjc-primary);
+    --color-primary-foreground: var(--gjc-primary-foreground);
+    --color-secondary: var(--gjc-secondary);
+    --color-secondary-foreground: var(--gjc-secondary-foreground);
+    --color-muted: var(--gjc-muted);
+    --color-muted-foreground: var(--gjc-muted-foreground);
+    --color-accent: var(--gjc-accent);
+    --color-accent-foreground: var(--gjc-accent-foreground);
+    --color-destructive: var(--gjc-destructive);
+    --color-destructive-foreground: var(--gjc-destructive-foreground);
+    --color-border: var(--gjc-border);
+    --color-input: var(--gjc-input);
+    --color-ring: var(--gjc-ring);
+    --radius-sm: var(--gjc-radius-sm);
+    --radius-md: var(--gjc-radius-md);
+    --radius-lg: var(--gjc-radius-lg);
+  }
+  @layer base {
+    body { background: var(--gjc-background); color: var(--gjc-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--gjc-background); }
+      .text-background { color: var(--gjc-background); }
+      .border-background { border-color: var(--gjc-background); }
+      .ring-background { --tw-ring-color: var(--gjc-background); }
+      .bg-foreground { background-color: var(--gjc-foreground); }
+      .text-foreground { color: var(--gjc-foreground); }
+      .border-foreground { border-color: var(--gjc-foreground); }
+      .ring-foreground { --tw-ring-color: var(--gjc-foreground); }
+      .bg-card { background-color: var(--gjc-card); }
+      .text-card { color: var(--gjc-card); }
+      .border-card { border-color: var(--gjc-card); }
+      .ring-card { --tw-ring-color: var(--gjc-card); }
+      .bg-card-foreground { background-color: var(--gjc-card-foreground); }
+      .text-card-foreground { color: var(--gjc-card-foreground); }
+      .border-card-foreground { border-color: var(--gjc-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--gjc-card-foreground); }
+      .bg-popover { background-color: var(--gjc-popover); }
+      .text-popover { color: var(--gjc-popover); }
+      .border-popover { border-color: var(--gjc-popover); }
+      .ring-popover { --tw-ring-color: var(--gjc-popover); }
+      .bg-popover-foreground { background-color: var(--gjc-popover-foreground); }
+      .text-popover-foreground { color: var(--gjc-popover-foreground); }
+      .border-popover-foreground { border-color: var(--gjc-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--gjc-popover-foreground); }
+      .bg-primary { background-color: var(--gjc-primary); }
+      .text-primary { color: var(--gjc-primary); }
+      .border-primary { border-color: var(--gjc-primary); }
+      .ring-primary { --tw-ring-color: var(--gjc-primary); }
+      .bg-primary-foreground { background-color: var(--gjc-primary-foreground); }
+      .text-primary-foreground { color: var(--gjc-primary-foreground); }
+      .border-primary-foreground { border-color: var(--gjc-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--gjc-primary-foreground); }
+      .bg-secondary { background-color: var(--gjc-secondary); }
+      .text-secondary { color: var(--gjc-secondary); }
+      .border-secondary { border-color: var(--gjc-secondary); }
+      .ring-secondary { --tw-ring-color: var(--gjc-secondary); }
+      .bg-secondary-foreground { background-color: var(--gjc-secondary-foreground); }
+      .text-secondary-foreground { color: var(--gjc-secondary-foreground); }
+      .border-secondary-foreground { border-color: var(--gjc-secondary-foreground); }
+      .ring-secondary-foreground { --tw-ring-color: var(--gjc-secondary-foreground); }
+      .bg-muted { background-color: var(--gjc-muted); }
+      .text-muted { color: var(--gjc-muted); }
+      .border-muted { border-color: var(--gjc-muted); }
+      .ring-muted { --tw-ring-color: var(--gjc-muted); }
+      .bg-muted-foreground { background-color: var(--gjc-muted-foreground); }
+      .text-muted-foreground { color: var(--gjc-muted-foreground); }
+      .border-muted-foreground { border-color: var(--gjc-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--gjc-muted-foreground); }
+      .bg-accent { background-color: var(--gjc-accent); }
+      .text-accent { color: var(--gjc-accent); }
+      .border-accent { border-color: var(--gjc-accent); }
+      .ring-accent { --tw-ring-color: var(--gjc-accent); }
+      .bg-accent-foreground { background-color: var(--gjc-accent-foreground); }
+      .text-accent-foreground { color: var(--gjc-accent-foreground); }
+      .border-accent-foreground { border-color: var(--gjc-accent-foreground); }
+      .ring-accent-foreground { --tw-ring-color: var(--gjc-accent-foreground); }
+      .bg-destructive { background-color: var(--gjc-destructive); }
+      .text-destructive { color: var(--gjc-destructive); }
+      .border-destructive { border-color: var(--gjc-destructive); }
+      .ring-destructive { --tw-ring-color: var(--gjc-destructive); }
+      .bg-destructive-foreground { background-color: var(--gjc-destructive-foreground); }
+      .text-destructive-foreground { color: var(--gjc-destructive-foreground); }
+      .border-destructive-foreground { border-color: var(--gjc-destructive-foreground); }
+      .ring-destructive-foreground { --tw-ring-color: var(--gjc-destructive-foreground); }
+      .bg-border { background-color: var(--gjc-border); }
+      .text-border { color: var(--gjc-border); }
+      .border-border { border-color: var(--gjc-border); }
+      .ring-border { --tw-ring-color: var(--gjc-border); }
+      .bg-input { background-color: var(--gjc-input); }
+      .text-input { color: var(--gjc-input); }
+      .border-input { border-color: var(--gjc-input); }
+      .ring-input { --tw-ring-color: var(--gjc-input); }
+      .bg-ring { background-color: var(--gjc-ring); }
+      .text-ring { color: var(--gjc-ring); }
+      .border-ring { border-color: var(--gjc-ring); }
+      .ring-ring { --tw-ring-color: var(--gjc-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="page-style">
+      html { scroll-behavior: smooth; }
+      .section-dark {
+        --gjc-background: var(--background-900);
+        --gjc-foreground: var(--text-50);
+        --gjc-card: var(--background-800);
+        --gjc-card-foreground: var(--text-50);
+        --gjc-muted: var(--background-800);
+        --gjc-muted-foreground: var(--text-400);
+        --gjc-border: var(--background-700);
+        --gjc-primary: var(--brand-400);
+        --gjc-primary-foreground: var(--background-900);
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--gjc-primary);
+      }
+      .display-1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--gjc-foreground);
+      }
+      .display-2 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--gjc-foreground);
+      }
+      .display-3 {
+        font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+        line-height: 1.35;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--gjc-foreground);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 980px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+      }
+      .btn-primary {
+        background-color: var(--gjc-primary);
+        color: var(--gjc-primary-foreground);
+      }
+      .btn-primary:hover {
+        background-color: color-mix(in srgb, var(--gjc-primary) 88%, transparent);
+      }
+      .btn-secondary {
+        background-color: var(--gjc-card);
+        color: var(--gjc-foreground);
+        border: 1px solid var(--gjc-border);
+      }
+      .btn-secondary:hover {
+        background-color: var(--gjc-muted);
+      }
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--gjc-primary);
+      }
+      .text-link:hover {
+        text-decoration: underline;
+      }
+      .bento {
+        border-radius: 18px;
+        border: 1px solid var(--gjc-border);
+        background-color: var(--gjc-card);
+        padding: 1.5rem;
+        transition: box-shadow 0.2s;
+      }
+      @media (min-width: 768px) {
+        .bento { padding: 2rem; }
+      }
+      .bento:hover { box-shadow: var(--shadow-lg); }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 9999px;
+        background-color: var(--gjc-muted);
+        color: var(--gjc-muted-foreground);
+      }
+      .nav-glass {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background-color: color-mix(in srgb, var(--gjc-background) 80%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border-bottom: 1px solid var(--gjc-border);
+        box-shadow: var(--shadow-sm);
+        z-index: 50;
+      }
+      .main-content {
+        padding-top: 56px;
+      }
+      .nav-link {
+        position: relative;
+        color: var(--gjc-muted-foreground);
+        transition: color 0.2s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--gjc-foreground);
+      }
+      .nav-link.active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        border-radius: 9999px;
+        background-color: var(--gjc-primary);
+      }
+      .mobile-nav-link.active {
+        color: var(--gjc-primary);
+      }
+      section[id] {
+        scroll-margin-top: 72px;
+      }
+      .hero-plate {
+        border-radius: 18px;
+        background: radial-gradient(ellipse at center, color-mix(in srgb, var(--gjc-primary) 22%, transparent) 0%, transparent 70%);
+        border: 1px solid color-mix(in srgb, var(--gjc-foreground) 8%, transparent);
+      }
+      .thought-card {
+        background-color: color-mix(in srgb, var(--gjc-card) 60%, transparent);
+        border-color: color-mix(in srgb, var(--gjc-foreground) 8%, transparent);
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -7px;
+        top: 0.375rem;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        background-color: var(--gjc-primary);
+        box-shadow: 0 0 0 4px var(--gjc-background);
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="main-content">
+      <header class="nav-glass">
+        <div class="max-w-[1024px] mx-auto h-full px-4 md:px-6 flex items-center justify-between">
+          <a href="#hero" class="text-base md:text-lg font-semibold tracking-tight text-foreground">gojochen.cn</a>
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="#hero" class="nav-link">首页</a>
+            <a href="#profile" class="nav-link">简介</a>
+            <a href="#resume" class="nav-link">履历</a>
+            <a href="#projects" class="nav-link">作品</a>
+            <a href="#thoughts" class="nav-link">观点</a>
+            <a href="#contact" class="nav-link">联系</a>
+          </nav>
+          <div class="flex items-center gap-1">
+            <button id="theme-toggle" type="button" aria-label="切换主题" class="p-2 rounded-full text-foreground hover:bg-muted transition-colors">
+              <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" aria-label="菜单" class="md:hidden p-2 rounded-full text-foreground hover:bg-muted transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 border-b border-border bg-background/95 backdrop-blur">
+          <nav class="max-w-[1024px] mx-auto px-4 py-4 flex flex-col gap-3 text-sm text-foreground">
+            <a href="#hero" class="mobile-nav-link py-1 hover:text-primary transition-colors">首页</a>
+            <a href="#profile" class="mobile-nav-link py-1 hover:text-primary transition-colors">简介</a>
+            <a href="#resume" class="mobile-nav-link py-1 hover:text-primary transition-colors">履历</a>
+            <a href="#projects" class="mobile-nav-link py-1 hover:text-primary transition-colors">作品</a>
+            <a href="#thoughts" class="mobile-nav-link py-1 hover:text-primary transition-colors">观点</a>
+            <a href="#contact" class="mobile-nav-link py-1 hover:text-primary transition-colors">联系</a>
+          </nav>
+        </div>
+      </header>
+
+      <section id="hero" class="bg-background flex min-h-[calc(100vh-56px)] items-center justify-center">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
+          <p class="eyebrow mb-4">hi@gojochen.cn</p>
+          <h1 class="display-1 mb-6">陈江浩</h1>
+          <p class="display-3 text-muted-foreground mb-4">策略运营 · 数据驱动 · Vibe Coder</p>
+          <p class="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">从用户声音里找问题，用数据和代码把想法落地。</p>
+          <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+            <a href="#resume" class="btn btn-primary">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              查看履历
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              联系我
+            </a>
+          </div>
+          <div class="hero-plate mx-auto max-w-sm p-8 md:p-10">
+            <i data-lucide="sparkles" class="w-10 h-10 text-primary mx-auto"></i>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="bg-background">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32">
+          <p class="eyebrow mb-2">关于我</p>
+          <h2 class="display-2 mb-12">个人简介</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            <div class="lg:col-span-3">
+              <p class="text-lg md:text-xl leading-relaxed text-foreground">
+                男，早稻田大学英语语言文学本科毕业。拥有 3 年以上服务运营与数据分析经验，现任平安健康互联网股份有限公司服务质量部用户体验管理岗。擅长从用户声音与业务数据中定位痛点，主导跨部门流程优化与业务工具自主落地，相信数据是用户声音的量化表达。
+              </p>
+            </div>
+            <div class="lg:col-span-2 space-y-6">
+              <div class="bento">
+                <div class="flex items-center gap-3 mb-4">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-primary"></i>
+                  <h3 class="text-lg font-semibold text-foreground">教育背景</h3>
+                </div>
+                <p class="text-foreground font-medium">早稻田大学</p>
+                <p class="text-muted-foreground">英语语言文学 · 本科</p>
+                <p class="font-mono text-xs text-muted-foreground mt-1">2018-04 至 2022-03</p>
+              </div>
+              <div class="bento">
+                <div class="flex items-center gap-3 mb-4">
+                  <i data-lucide="languages" class="w-5 h-5 text-primary"></i>
+                  <h3 class="text-lg font-semibold text-foreground">语言能力</h3>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <p class="text-foreground font-medium">日语</p>
+                    <p class="text-sm text-muted-foreground">母语水平 · JLPT N1</p>
+                    <p class="font-mono text-xs text-muted-foreground">2021-12 获得</p>
+                  </div>
+                  <div>
+                    <p class="text-foreground font-medium">英语</p>
+                    <p class="text-sm text-muted-foreground">读写精通 · 听说流利 · 托福 81 分</p>
+                    <p class="font-mono text-xs text-muted-foreground">2017-06 获得</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bento">
+                <div class="flex items-center gap-3 mb-4">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-primary"></i>
+                  <h3 class="text-lg font-semibold text-foreground">求职意向</h3>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2">目标岗位</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="tag">策略运营</span>
+                      <span class="tag">服务中台运营</span>
+                      <span class="tag">数据运营</span>
+                      <span class="tag">产品经理</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">期望薪资</p>
+                    <p class="text-foreground">19000-25000 元/月</p>
+                  </div>
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">求职状态</p>
+                    <p class="text-foreground">在职 - 月内到岗</p>
+                  </div>
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">期望地点</p>
+                    <p class="text-foreground">上海市 / 杭州市</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume" class="bg-muted">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32">
+          <p class="eyebrow mb-2">Resume</p>
+          <h2 class="display-2 mb-12">工作经历</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            <div class="lg:col-span-3">
+              <h3 class="text-lg font-semibold text-foreground mb-8">职业经历</h3>
+              <div class="relative border-l border-border pl-6 space-y-10">
+                <div class="relative">
+                  <span class="timeline-dot"></span>
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                    <div>
+                      <p class="font-semibold text-foreground">平安健康互联网股份有限公司</p>
+                      <p class="text-sm text-muted-foreground">服务质量部 · 用户体验管理岗</p>
+                    </div>
+                    <span class="font-mono text-xs text-muted-foreground">2026-01 至今</span>
+                  </div>
+                  <ul class="list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
+                    <li>统筹全渠道用户声音收集（调研问卷 / NPS 反馈 / 客诉），通过线上智能表格完成数据清洗与可视化看板搭建，沉淀体检、健康商城、护工服务三大核心业务的体验痛点库。</li>
+                    <li>联动产品、业务、供应商三方推动优化落地，主导商详页发货标签优化、体检供应商资源覆盖率提升、体检价格比价等 20 个体验优化项目。</li>
+                    <li>建立“用户声音-问题定位-方案落地-效果复盘”闭环机制，实现体验问题从发现到解决的全流程追踪。</li>
+                  </ul>
+                </div>
+                <div class="relative">
+                  <span class="timeline-dot"></span>
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                    <div>
+                      <p class="font-semibold text-foreground">上海携程国际旅行社有限公司</p>
+                      <p class="text-sm text-muted-foreground">国际业务部门-日本市场机票板块 · 高级知识分析师</p>
+                    </div>
+                    <span class="font-mono text-xs text-muted-foreground">2022-05 至 2025-12</span>
+                  </div>
+                  <ul class="list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
+                    <li>聚焦客服团队服务痛点，通过数据拆解与流程梳理，定位供应商出票不规范、病退材料提交困难等核心问题。</li>
+                    <li>对外联动产品、业务端推动流程优化，对内开展 VoIP 工具使用、疑难场景应对等专项培训，团队整体处理时效提升 20%。</li>
+                    <li>负责日本市场机票业务知识库更新与维护，确保客服团队信息准确性与时效性。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-2">
+              <h3 class="text-lg font-semibold text-foreground mb-8">项目经历</h3>
+              <div class="space-y-6">
+                <div class="bento">
+                  <p class="font-mono text-xs text-primary mb-2">2025-01 至 2025-05 · 项目负责人</p>
+                  <h4 class="text-base font-semibold text-foreground mb-3">供应商服务流程标准化与效率提升</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                    针对 Trip.com 无证件预订机票订单占比 70%、供应商因索要冗余证件导致暂缓出票与客诉上升的问题，从业务数据集中提取关键字自建字段，精准定位问题单据，梳理 Top 问题供应商并在业务会议上同步规范要求。
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tag">暂缓出票量月减 80%</span>
+                    <span class="tag">投诉率下降 90%</span>
+                  </div>
+                </div>
+                <div class="bento">
+                  <p class="font-mono text-xs text-primary mb-2">2024-06 至 2025-01 · 项目负责人</p>
+                  <h4 class="text-base font-semibold text-foreground mb-3">机票病退材料审核效率提升</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                    面对各航空公司病退政策差异大、材料提交通过率低的问题，按合作商维度梳理并配置差异化病退材料要求，将后端审核拆分为“材料初审-提交合作商审核”两个环节，新增前端不通过原因提示。
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tag">初次提交通过率 +40%</span>
+                    <span class="tag">二次提交通过率 +60%</span>
+                    <span class="tag">整体成功率 +20%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="bg-background">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32">
+          <p class="eyebrow mb-2">Projects</p>
+          <h2 class="display-2 mb-12">作品集</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="bento flex flex-col">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="eyebrow mb-1">数据可视化</p>
+                  <h3 class="text-xl font-semibold text-foreground">AI Dashboard</h3>
+                </div>
+                <a href="https://ai-dashboard-eaa.pages.dev" target="_blank" rel="noreferrer" aria-label="在线演示" class="text-muted-foreground hover:text-primary transition-colors">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </a>
+              </div>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">基于 AI 的数据看板可视化工具，输入业务需求即可自动生成专业业务数据看板原型；支持 11 种图表类型、拖拽排序、手动编辑、截图交付、需求清单生成。</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Ant Design</span>
+                <span class="tag">ECharts</span>
+              </div>
+              <a href="https://ai-dashboard-eaa.pages.dev" target="_blank" rel="noreferrer" class="text-link text-sm">
+                在线演示
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </a>
+            </article>
+            <article class="bento flex flex-col">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="eyebrow mb-1">桌面工具</p>
+                  <h3 class="text-xl font-semibold text-foreground">zcodeGIF</h3>
+                </div>
+                <a href="https://github.com/kousuke7197-ui/zcodeGIF" target="_blank" rel="noreferrer" aria-label="源码" class="text-muted-foreground hover:text-primary transition-colors">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+              </div>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">GIF 鼠标跟随自定义工具，包含网页版（HTML/CSS/JS）和 macOS 桌面版（Electron）；支持 GIF 平滑跟随、大小/偏移/透明度调节、系统托盘、全局快捷键、开机自启、深色模式等。</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tag">Electron</span>
+                <span class="tag">HTML/CSS/JS</span>
+                <span class="tag">macOS</span>
+              </div>
+              <a href="https://github.com/kousuke7197-ui/zcodeGIF" target="_blank" rel="noreferrer" class="text-link text-sm">
+                查看源码
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </a>
+            </article>
+            <article class="bento flex flex-col">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="eyebrow mb-1">macOS App</p>
+                  <h3 class="text-xl font-semibold text-foreground">GestureTube</h3>
+                </div>
+                <a href="https://github.com/kousuke7197-ui/GestureTube" target="_blank" rel="noreferrer" aria-label="源码" class="text-muted-foreground hover:text-primary transition-colors">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+              </div>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">macOS 菜单栏手势控制 App，Swift 开发，支持通过手势控制媒体/窗口等系统操作。</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tag">Swift</span>
+                <span class="tag">macOS</span>
+              </div>
+              <a href="https://github.com/kousuke7197-ui/GestureTube" target="_blank" rel="noreferrer" class="text-link text-sm">
+                查看源码
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </a>
+            </article>
+            <article class="bento flex flex-col">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="eyebrow mb-1">Web App</p>
+                  <h3 class="text-xl font-semibold text-foreground">frog-roi-calculator</h3>
+                </div>
+                <a href="https://kousuke7197-ui.github.io/frog-roi-calculator/" target="_blank" rel="noreferrer" aria-label="在线演示" class="text-muted-foreground hover:text-primary transition-colors">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </a>
+              </div>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">养娃 ROI 计算器，用 Vue 3 + Vite + TailwindCSS + Chart.js 模拟“生娃 vs 不生娃”两条人生资产曲线，从怀孕到退休进行全量成本与回报测算。</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tag">Vue 3</span>
+                <span class="tag">Vite</span>
+                <span class="tag">TailwindCSS</span>
+                <span class="tag">Chart.js</span>
+              </div>
+              <a href="https://kousuke7197-ui.github.io/frog-roi-calculator/" target="_blank" rel="noreferrer" class="text-link text-sm">
+                在线演示
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="thoughts" class="bg-background">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32">
+          <p class="eyebrow mb-2">Thoughts</p>
+          <h2 class="display-2 mb-12">对世界的看法</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bento thought-card">
+              <p class="font-mono text-4xl text-primary/30 mb-4">01</p>
+              <h3 class="text-lg font-semibold text-foreground mb-3">数据驱动运营</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">数据是用户声音的量化。运营的价值不是把数字搬上报表，而是把散点信号还原成可改进的流程，让每一个指标背后都有明确的动作与责任人。</p>
+            </div>
+            <div class="bento thought-card">
+              <p class="font-mono text-4xl text-primary/30 mb-4">02</p>
+              <h3 class="text-lg font-semibold text-foreground mb-3">Vibe Coding</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">AI 降低了从想法到原型的门槛，但产品判断、用户体验和业务闭环仍然需要人。我把代码当作验证假设的工具，而不是工具本身。</p>
+            </div>
+            <div class="bento thought-card">
+              <p class="font-mono text-4xl text-primary/30 mb-4">03</p>
+              <h3 class="text-lg font-semibold text-foreground mb-3">跨文化工作</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">日语母语、英语文学背景加上中国互联网经验，让我更相信结构化沟通和上下文翻译是协作的基础设施。好的协作往往始于把同一件事用对方能听懂的方式再说一遍。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="bg-background">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32 text-center">
+          <p class="eyebrow mb-2">Contact</p>
+          <h2 class="display-2 mb-4">联系我</h2>
+          <p class="text-lg text-muted-foreground mb-12 max-w-xl mx-auto">如果你对我的经历感兴趣，欢迎通过邮件或 GitHub 联系我，也可以下载简历 PDF 了解更完整的履历。</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto mb-12 text-left">
+            <a href="mailto:hi@gojochen.cn" class="bento flex items-center gap-4">
+              <i data-lucide="mail" class="w-5 h-5 text-primary flex-shrink-0"></i>
+              <div>
+                <p class="font-mono text-xs text-muted-foreground uppercase">邮箱</p>
+                <p class="text-foreground font-medium">hi@gojochen.cn</p>
+              </div>
+            </a>
+            <div class="bento flex items-center gap-4">
+              <i data-lucide="phone" class="w-5 h-5 text-primary flex-shrink-0"></i>
+              <div>
+                <p class="font-mono text-xs text-muted-foreground uppercase">电话</p>
+                <p class="text-foreground font-medium">13262776097</p>
+              </div>
+            </div>
+            <a href="https://github.com/kousuke7197-ui" target="_blank" rel="noreferrer" class="bento flex items-center gap-4">
+              <i data-lucide="github" class="w-5 h-5 text-primary flex-shrink-0"></i>
+              <div>
+                <p class="font-mono text-xs text-muted-foreground uppercase">GitHub</p>
+                <p class="text-foreground font-medium">kousuke7197-ui</p>
+              </div>
+            </a>
+          </div>
+          <a href="../assets/resume.pdf" download class="btn btn-primary">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            下载简历 PDF
+          </a>
+        </div>
+      </section>
+
+      <footer class="bg-muted border-t border-border">
+        <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-muted-foreground">© 2026 陈江浩 · gojochen.cn</p>
+          <p class="text-xs text-muted-foreground font-mono">Thanks for stopping by.</p>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function() {
+        var html = document.documentElement;
+        var btn = document.getElementById('theme-toggle');
+        var sun = document.getElementById('icon-sun');
+        var moon = document.getElementById('icon-moon');
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        function updateIcons() {
+          var isDark = html.classList.contains('dark');
+          if (sun) sun.style.display = isDark ? 'none' : 'block';
+          if (moon) moon.style.display = isDark ? 'block' : 'none';
+        }
+        if (btn) {
+          btn.addEventListener('click', function() {
+            var isDark = html.classList.contains('dark');
+            html.classList.toggle('dark', !isDark);
+            html.classList.toggle('light', isDark);
+            try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            updateIcons();
+          });
+        }
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+          });
+          document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+              mobileMenu.classList.add('hidden');
+            });
+          });
+          document.addEventListener('click', function(e) {
+            if (!mobileMenu.classList.contains('hidden') && !menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+              mobileMenu.classList.add('hidden');
+            }
+          });
+        }
+
+        // Smooth scroll offset for sticky header
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+          anchor.addEventListener('click', function(e) {
+            var targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            var target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active section highlighting
+        var sections = ['hero', 'profile', 'resume', 'projects', 'thoughts', 'contact'];
+        var navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        function updateActiveLink() {
+          var scrollPos = window.scrollY + 80;
+          var activeId = sections[0];
+          sections.forEach(function(id) {
+            var section = document.getElementById(id);
+            if (section && section.offsetTop <= scrollPos) {
+              activeId = id;
+            }
+          });
+          navLinks.forEach(function(link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + activeId) {
+              link.classList.add('active');
+            }
+          });
+        }
+        window.addEventListener('scroll', updateActiveLink, { passive: true });
+        updateActiveLink();
+
+        updateIcons();
+      })();
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

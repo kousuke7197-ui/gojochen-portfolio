@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "id": "page-index",
+      "title": "陈江浩",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1786673845000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 5537,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-229d49d6",
+          "measuredAt": 1786676621760
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/index.html",
+        "interactions": []
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "陈江浩的个人网站",
+    "visualEditorEnabled": false,
+    "showEdge": false
+  }
+}
