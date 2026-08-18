@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>陈江浩</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet">
     <script>
       (function() {
         try {
@@ -135,8 +132,8 @@
   --icon-muted: var(--icon-500);
 
   /* Typography */
-  --font-sans: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
   /* Radius */
@@ -217,39 +214,8 @@ body {
 }
 
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
-    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
-    <style type="text/tailwindcss">
-  @theme inline {
-    --color-background: var(--gjc-background);
-    --color-foreground: var(--gjc-foreground);
-    --color-card: var(--gjc-card);
-    --color-card-foreground: var(--gjc-card-foreground);
-    --color-popover: var(--gjc-popover);
-    --color-popover-foreground: var(--gjc-popover-foreground);
-    --color-primary: var(--gjc-primary);
-    --color-primary-foreground: var(--gjc-primary-foreground);
-    --color-secondary: var(--gjc-secondary);
-    --color-secondary-foreground: var(--gjc-secondary-foreground);
-    --color-muted: var(--gjc-muted);
-    --color-muted-foreground: var(--gjc-muted-foreground);
-    --color-accent: var(--gjc-accent);
-    --color-accent-foreground: var(--gjc-accent-foreground);
-    --color-destructive: var(--gjc-destructive);
-    --color-destructive-foreground: var(--gjc-destructive-foreground);
-    --color-border: var(--gjc-border);
-    --color-input: var(--gjc-input);
-    --color-ring: var(--gjc-ring);
-    --radius-sm: var(--gjc-radius-sm);
-    --radius-md: var(--gjc-radius-md);
-    --radius-lg: var(--gjc-radius-lg);
-  }
-  @layer base {
-    body { background: var(--gjc-background); color: var(--gjc-foreground); }
-    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
-    th { @apply whitespace-nowrap; }
-  }
-    </style>
+    <link rel="stylesheet" href="./css/tailwind.css">
+    <script defer src="./assets/vendor/lucide.min.js"></script>
     <style id="semantic-token-fallback">
       .bg-background { background-color: var(--gjc-background); }
       .text-background { color: var(--gjc-background); }
@@ -956,6 +922,6 @@ body {
         updateIcons();
       })();
     </script>
-    <script>lucide.createIcons();</script>
+    <script>document.addEventListener("DOMContentLoaded", function(){ lucide.createIcons(); });</script>
 </body>
 </html>

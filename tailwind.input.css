@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+  @theme inline {
+    --color-background: var(--gjc-background);
+    --color-foreground: var(--gjc-foreground);
+    --color-card: var(--gjc-card);
+    --color-card-foreground: var(--gjc-card-foreground);
+    --color-popover: var(--gjc-popover);
+    --color-popover-foreground: var(--gjc-popover-foreground);
+    --color-primary: var(--gjc-primary);
+    --color-primary-foreground: var(--gjc-primary-foreground);
+    --color-secondary: var(--gjc-secondary);
+    --color-secondary-foreground: var(--gjc-secondary-foreground);
+    --color-muted: var(--gjc-muted);
+    --color-muted-foreground: var(--gjc-muted-foreground);
+    --color-accent: var(--gjc-accent);
+    --color-accent-foreground: var(--gjc-accent-foreground);
+    --color-destructive: var(--gjc-destructive);
+    --color-destructive-foreground: var(--gjc-destructive-foreground);
+    --color-border: var(--gjc-border);
+    --color-input: var(--gjc-input);
+    --color-ring: var(--gjc-ring);
+    --radius-sm: var(--gjc-radius-sm);
+    --radius-md: var(--gjc-radius-md);
+    --radius-lg: var(--gjc-radius-lg);
+  }
+  @layer base {
+    body { background: var(--gjc-background); color: var(--gjc-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
