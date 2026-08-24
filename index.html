@@ -470,6 +470,45 @@ body {
         background-color: var(--gjc-primary);
         box-shadow: 0 0 0 4px var(--gjc-background);
       }
+      /* ===== 重点强调组件 ===== */
+      .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+      .hero-chip {
+        font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em;
+        padding: 0.375rem 0.875rem; border-radius: 9999px;
+        color: var(--gjc-primary);
+        background-color: color-mix(in srgb, var(--gjc-primary) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--gjc-primary) 28%, transparent);
+      }
+      .hero-strong { color: var(--gjc-foreground); font-weight: 600; }
+      .stats-band {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+        background-color: var(--gjc-border);
+        border: 1px solid var(--gjc-border); border-radius: 18px; overflow: hidden;
+      }
+      @media (min-width: 768px) { .stats-band { grid-template-columns: repeat(4, 1fr); } }
+      .stat-cell { background-color: var(--gjc-card); padding: 1.5rem 1rem; text-align: center; }
+      .stat-value {
+        font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700;
+        letter-spacing: -0.03em; line-height: 1.1;
+        color: var(--gjc-primary); font-variant-numeric: tabular-nums;
+      }
+      .stat-unit { font-size: 0.45em; font-weight: 600; margin-left: 0.08em; }
+      .stat-label { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.3; color: var(--gjc-muted-foreground); }
+      .tag-metric {
+        display: inline-flex; align-items: center;
+        font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; line-height: 1rem;
+        padding: 0.3rem 0.625rem; border-radius: 9999px;
+        background-color: color-mix(in srgb, var(--gjc-primary) 10%, transparent);
+        color: var(--gjc-primary);
+        border: 1px solid color-mix(in srgb, var(--gjc-primary) 22%, transparent);
+      }
+      .profile-lead strong, .exp-list strong { color: var(--gjc-foreground); font-weight: 600; }
+      .company-name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; color: var(--gjc-foreground); }
+      .period-tag {
+        white-space: nowrap; font-family: var(--font-mono); font-size: 0.6875rem;
+        padding: 0.25rem 0.625rem; border-radius: 9999px;
+        background-color: var(--gjc-muted); color: var(--gjc-muted-foreground);
+      }
     </style>
 </head>
 <body class="min-h-screen font-sans antialiased">
@@ -523,8 +562,12 @@ body {
         <div class="max-w-[1024px] mx-auto px-4 md:px-6 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
           <p class="eyebrow mb-4">hi@gojochen.cn</p>
           <h1 class="display-1 mb-6">陈江浩</h1>
-          <p class="display-3 text-muted-foreground mb-4">策略运营 · 数据驱动 · Vibe Coder</p>
-          <p class="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">从用户声音里找问题，用数据和代码把想法落地。</p>
+          <div class="hero-chips mb-6">
+            <span class="hero-chip">策略运营</span>
+            <span class="hero-chip">数据驱动</span>
+            <span class="hero-chip">Vibe Coder</span>
+          </div>
+          <p class="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">从用户声音里找问题，用<strong class="hero-strong">数据</strong>和<strong class="hero-strong">代码</strong>把想法落地。</p>
           <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
             <a href="#resume" class="btn btn-primary">
               <i data-lucide="file-text" class="w-4 h-4"></i>
@@ -535,8 +578,23 @@ body {
               联系我
             </a>
           </div>
-          <div class="hero-plate mx-auto max-w-sm p-8 md:p-10">
-            <i data-lucide="sparkles" class="w-10 h-10 text-primary mx-auto"></i>
+          <div class="stats-band mx-auto max-w-3xl">
+            <div class="stat-cell">
+              <p class="stat-value">3<span class="stat-unit">年+</span></p>
+              <p class="stat-label">服务运营与数据经验</p>
+            </div>
+            <div class="stat-cell">
+              <p class="stat-value">20<span class="stat-unit">个</span></p>
+              <p class="stat-label">主导体验优化项目</p>
+            </div>
+            <div class="stat-cell">
+              <p class="stat-value">-80<span class="stat-unit">%</span></p>
+              <p class="stat-label">供应商暂缓出票量（月）</p>
+            </div>
+            <div class="stat-cell">
+              <p class="stat-value">-90<span class="stat-unit">%</span></p>
+              <p class="stat-label">相关客诉率</p>
+            </div>
           </div>
         </div>
       </section>
@@ -547,8 +605,8 @@ body {
           <h2 class="display-2 mb-12">个人简介</h2>
           <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
             <div class="lg:col-span-3">
-              <p class="text-lg md:text-xl leading-relaxed text-foreground">
-                男，早稻田大学英语语言文学本科毕业。拥有 3 年以上服务运营与数据分析经验，现任平安健康互联网股份有限公司服务质量部用户体验管理岗。擅长从用户声音与业务数据中定位痛点，主导跨部门流程优化与业务工具自主落地，相信数据是用户声音的量化表达。
+              <p class="profile-lead text-lg md:text-xl leading-relaxed text-foreground">
+                男，<strong>早稻田大学</strong>英语语言文学本科毕业。拥有 <strong>3 年以上</strong>服务运营与数据分析经验，现任<strong>平安健康</strong>互联网股份有限公司服务质量部<strong>用户体验管理岗</strong>。擅长<strong>从用户声音与业务数据中定位痛点</strong>，主导跨部门流程优化与业务工具自主落地，相信数据是用户声音的量化表达。
               </p>
             </div>
             <div class="lg:col-span-2 space-y-6">
@@ -596,7 +654,7 @@ body {
                   </div>
                   <div>
                     <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">期望薪资</p>
-                    <p class="text-foreground">19000-25000 元/月</p>
+                    <p class="text-foreground font-semibold">19000-25000 元/月</p>
                   </div>
                   <div>
                     <p class="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">求职状态</p>
@@ -625,14 +683,14 @@ body {
                   <span class="timeline-dot"></span>
                   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                     <div>
-                      <p class="font-semibold text-foreground">平安健康互联网股份有限公司</p>
+                      <p class="company-name">平安健康互联网股份有限公司</p>
                       <p class="text-sm text-muted-foreground">服务质量部 · 用户体验管理岗</p>
                     </div>
-                    <span class="font-mono text-xs text-muted-foreground">2026-01 至今</span>
+                    <span class="period-tag">2026-01 至今</span>
                   </div>
-                  <ul class="list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
+                  <ul class="exp-list list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
                     <li>统筹全渠道用户声音收集（调研问卷 / NPS 反馈 / 客诉），通过线上智能表格完成数据清洗与可视化看板搭建，沉淀体检、健康商城、护工服务三大核心业务的体验痛点库。</li>
-                    <li>联动产品、业务、供应商三方推动优化落地，主导商详页发货标签优化、体检供应商资源覆盖率提升、体检价格比价等 20 个体验优化项目。</li>
+                    <li>联动产品、业务、供应商三方推动优化落地，主导商详页发货标签优化、体检供应商资源覆盖率提升、体检价格比价等 <strong>20 个</strong>体验优化项目。</li>
                     <li>建立“用户声音-问题定位-方案落地-效果复盘”闭环机制，实现体验问题从发现到解决的全流程追踪。</li>
                   </ul>
                 </div>
@@ -640,14 +698,14 @@ body {
                   <span class="timeline-dot"></span>
                   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                     <div>
-                      <p class="font-semibold text-foreground">上海携程国际旅行社有限公司</p>
+                      <p class="company-name">上海携程国际旅行社有限公司</p>
                       <p class="text-sm text-muted-foreground">国际业务部门-日本市场机票板块 · 高级知识分析师</p>
                     </div>
-                    <span class="font-mono text-xs text-muted-foreground">2022-05 至 2025-12</span>
+                    <span class="period-tag">2022-05 至 2025-12</span>
                   </div>
-                  <ul class="list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
+                  <ul class="exp-list list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm leading-relaxed">
                     <li>聚焦客服团队服务痛点，通过数据拆解与流程梳理，定位供应商出票不规范、病退材料提交困难等核心问题。</li>
-                    <li>对外联动产品、业务端推动流程优化，对内开展 VoIP 工具使用、疑难场景应对等专项培训，团队整体处理时效提升 20%。</li>
+                    <li>对外联动产品、业务端推动流程优化，对内开展 VoIP 工具使用、疑难场景应对等专项培训，团队整体处理时效<strong>提升 20%</strong>。</li>
                     <li>负责日本市场机票业务知识库更新与维护，确保客服团队信息准确性与时效性。</li>
                   </ul>
                 </div>
@@ -663,8 +721,8 @@ body {
                     针对 Trip.com 无证件预订机票订单占比 70%、供应商因索要冗余证件导致暂缓出票与客诉上升的问题，从业务数据集中提取关键字自建字段，精准定位问题单据，梳理 Top 问题供应商并在业务会议上同步规范要求。
                   </p>
                   <div class="flex flex-wrap gap-2">
-                    <span class="tag">暂缓出票量月减 80%</span>
-                    <span class="tag">投诉率下降 90%</span>
+                    <span class="tag-metric">暂缓出票量月减 80%</span>
+                    <span class="tag-metric">投诉率下降 90%</span>
                   </div>
                 </div>
                 <div class="bento">
@@ -674,9 +732,9 @@ body {
                     面对各航空公司病退政策差异大、材料提交通过率低的问题，按合作商维度梳理并配置差异化病退材料要求，将后端审核拆分为“材料初审-提交合作商审核”两个环节，新增前端不通过原因提示。
                   </p>
                   <div class="flex flex-wrap gap-2">
-                    <span class="tag">初次提交通过率 +40%</span>
-                    <span class="tag">二次提交通过率 +60%</span>
-                    <span class="tag">整体成功率 +20%</span>
+                    <span class="tag-metric">初次提交通过率 +40%</span>
+                    <span class="tag-metric">二次提交通过率 +60%</span>
+                    <span class="tag-metric">整体成功率 +20%</span>
                   </div>
                 </div>
               </div>
@@ -780,7 +838,7 @@ body {
         </div>
       </section>
 
-      <section id="thoughts" class="bg-background">
+      <section id="thoughts" class="bg-muted">
         <div class="max-w-[1024px] mx-auto px-4 md:px-6 py-24 md:py-32">
           <p class="eyebrow mb-2">Thoughts</p>
           <h2 class="display-2 mb-12">对世界的看法</h2>
